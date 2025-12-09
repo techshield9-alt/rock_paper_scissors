@@ -1,31 +1,13 @@
+let humanScore = 0;
+let computerScore = 0;
+
 //step 2 of rock paper scissors game
 function getComputerChoice() {
     const choices = ['rock', 'paper', 'scissors'];
     const randomIndex = Math.floor(Math.random() * choices.length);
     return choices[randomIndex];
 }
-console.log(getComputerChoice());
 
-//step 3 of rock paper scissors game
-function getHumanChoice() {
-    let choice = prompt("Enter rock, paper, or scissors:").toLowerCase();
-   
-   //optional validation to prevent wrong inputs
-    while (!['rock', 'paper', 'scissors'].includes(choice)) {
-        choice = prompt("Invalid choice. Please enter rock, paper, or scissors:").toLowerCase();
-    }
-    return choice;
-}
-console.log(getHumanChoice());
-
-//step 6 of rock paper scissors game
-function playGame() {
-
-//step 4 of rock paper scissors game
-let humanScore = 0;
-let computerScore = 0;
-
-//STEP 5 of rock paper scissors game
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase(); // Ensure case insensitivity
     
@@ -33,37 +15,43 @@ function playRound(humanChoice, computerChoice) {
         console.log("It's a tie! ${humanChoice}");
         return;
     }
-    if ((humanChoice === 'rock' && computerChoice === 'scissors') ||
+   else if ((humanChoice === 'rock' && computerChoice === 'scissors') ||
         (humanChoice === 'paper' && computerChoice === 'rock') ||
         (humanChoice === 'scissors' && computerChoice === 'paper')) {
-        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
-        humanScore++;
+        humanScore++; result = `You win! ${humanChoice} beats ${computerChoice}`;
     } else {
-        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
-        computerScore++;
-    }}
-
-    //play 5 rounds
-    for (let i = 1; i <= 5; i++) {
-        console.log(`Round ${i}:`);
-        const humanChoice = getHumanChoice();
-        const computerChoice = getComputerChoice();
-        playRound(humanChoice, computerChoice);
-        }
-
-    //final scores
-    console.log("Final Scores:");
-    console.log(`Human: ${humanScore}`);
-    console.log(`Computer: ${computerScore}`);
-
-    if (humanScore > computerScore) {
-        console.log("Congratulations! You are the overall winner!");
-    } else if (computerScore > humanScore) {
-        console.log("The computer wins overall! Better luck next time.");
-    } else {
-        console.log("It's an overall tie!");
+        computerScore++; result = `You lose! ${computerChoice} beats ${humanChoice}`;
     }
-    } //the entire step 4 and 5 are inside playGame function step6.
+          updateDisplay(result);
+          checkWinner();
 
-    //start the game
-    playGame();
+    }
+
+    //update scoreboard and round result in the dom
+function updateDisplay(roundMeasage) {
+    document.getElementById('round-result').textContent = roundMeasage;
+    document.getElementById('score').textContent = `Player: ${humanScore} - Computer: ${computerScore}`;
+}
+   
+//check if someone reached 5 points
+function checkWinner() {
+    if (humanScore === 5) {
+        document.getElementById('winner').textContent = "Congratulations! You won the game!";
+        disableButtons();
+    }
+}
+
+//Disable buttons when game ends
+function disableButtons() {
+    const buttons = document.querySelectorAll('button');
+    buttons.forEach(btn => btn.disabled = true);
+}
+
+// Event listeners for buttons
+const buttons = document.querySelectorAll('button');
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        const humanChoice = button.getAttribute('data-choice');
+        playRound(humanChoice, getComputerChoice());
+    });
+});
